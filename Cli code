@@ -1,0 +1,29 @@
+#!/bin/bash
+
+DROPZONE="$HOME/.dropzone"
+
+mkdir -p "$DROPZONE"
+
+if [ "$1" = "list" ]; then
+    echo "Files in Drop Zone:"
+    ls "$DROPZONE"
+
+elif [ "$1" = "clean" ]; then
+    find "$DROPZONE" -type f -mtime +7 -delete
+    echo "Old files deleted."
+
+elif [ "$1" = "restore" ] && [ -f "$DROPZONE/$2" ]; then
+    mv "$DROPZONE/$2" .
+    echo "Restored $2 to current folder."
+
+elif [ -f "$1" ]; then
+    mv "$1" "$DROPZONE/"
+    echo "Moved $1 to Drop Zone."
+
+else
+    echo "Usage:"
+    echo "  drop <file>"
+    echo "  drop list"
+    echo "  drop clean"
+    echo "  drop restore <file>"
+fi
